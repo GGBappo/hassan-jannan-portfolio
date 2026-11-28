@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Last Delivery</title>
+  <desc id="desc">Title graphic with a delivery box, dashed route, and three stars.</desc>
+  <rect width="1200" height="675" fill="#111016"/>
+  <path d="M0 550 1200 420V675H0Z" fill="#ef183d"/>
+  <path d="m0 610 1200-130" stroke="#fff9e8" stroke-width="6" stroke-dasharray="48 30"/>
+  <g transform="translate(815 235) rotate(-9)">
+    <path d="m0 55 110-55 160 45-110 60Z" fill="#fff9e8" stroke="#111016" stroke-width="8"/>
+    <path d="m0 55 160 50v185L0 230Z" fill="#f4c95d" stroke="#111016" stroke-width="8"/>
+    <path d="m160 105 110-60v178l-110 67Z" fill="#b88139" stroke="#111016" stroke-width="8"/>
+    <path d="m52 29 160 51v70l-40 22v-70L12 51" fill="#ef183d"/>
+    <path d="m35 155 18-24 18 35m-18-33v65m35-24 18-24 18 35m-18-33v65" fill="none" stroke="#111016" stroke-width="6"/>
+  </g>
+  <g fill="#f4c95d">
+    <path id="star" d="m114 108 9 24 26 1-20 17 7 26-22-15-22 15 7-26-20-17 26-1Z"/>
+    <use href="#star" x="82"/><use href="#star" x="164"/>
+  </g>
+  <text x="78" y="315" fill="#fff9e8" font-family="Impact, 'Arial Narrow', sans-serif" font-size="110" font-weight="900" letter-spacing="-3">LAST DELIVERY</text>
+  <path d="M80 345H754" stroke="#ef183d" stroke-width="12"/>
+  <text x="82" y="406" fill="#f4c95d" font-family="Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="4">DRIVE CAREFULLY. DELIVER INTACT.</text>
+</svg>

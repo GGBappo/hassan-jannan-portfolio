@@ -562,6 +562,51 @@ window.PORTFOLIO_CONTENT = {
       ]
     },
     {
+      "slug": "last-delivery",
+      "engine": "Unity",
+      "title": "Last Delivery",
+      "category": "Physics-Based Delivery Game",
+      "description": "A delivery game where careful driving protects fragile cargo. I connected package physics, damage, checkpoints, and a live three-star rating in Unity and C#.",
+      "caseStudy": {
+        "role": "Gameplay Programmer",
+        "team": "Collaborative game development project",
+        "tools": "Unity, C#, Rigidbody, WheelCollider, ScriptableObjects, C# Events",
+        "challenge": "Make driving, cargo damage, and deliveries work as one gameplay loop. Each package needs its own physical properties and destination, while the rating must account for active, delivered, and destroyed cargo.",
+        "approach": "I used ScriptableObjects for package settings, serializable delivery assignments for scene destinations, and C# events to connect damage and destruction to cargo tracking and the rating UI. Each class owns a specific part of the delivery loop."
+      },
+      "detailOverview": [
+        "Last Delivery is a physics-based delivery game made in Unity as a collaborative project. Players transport packages to their assigned checkpoints while protecting them from collision damage. A live three-star rating reflects the combined remaining health of all cargo, encouraging a balance between speed and careful driving.",
+        "My work focused on vehicle physics, package behavior, cargo management, checkpoints, and the rating system. Connecting these systems helped me move beyond individual scripts and think about how data and events flow through a complete gameplay loop."
+      ],
+      "image": "assets/last-delivery-title.svg",
+      "tags": ["Physics Gameplay", "C# Events", "ScriptableObjects", "Systems Design"],
+      "details": [
+        "Vehicle physics. Worked on a Rigidbody and WheelCollider controller with acceleration, reversing, smooth steering, braking, handbrake friction changes, and synchronized wheel meshes. Explored speed-based audio, drift particles, skid trails, and speedometer feedback.",
+        "Package damage. Used relative collision speed, damage modifiers, impact thresholds, and cooldowns to calculate damage. Clamped health at zero, destroyed broken packages, and configured Rigidbody mass from package data.",
+        "Cargo spawning and tracking. Built CargoManager to spawn packages from a list of delivery assignments, set destinations at runtime, and track active cargo. Delivered packages preserve their remaining health; destroyed packages contribute zero to the score.",
+        "Delivery checkpoints. Used trigger colliders to compare each package’s destination with the checkpoint it enters. Matching packages complete delivery, allowing players to choose their delivery order.",
+        "Live rating and mission flow. Connected package events to a three-star UI based on combined cargo health. When every package is delivered or destroyed, the manager calculates the final rating and detects mission completion, providing a foundation for a results screen."
+      ],
+      "learnings": [
+        "Events and lifecycle. Action and Action<Package> events let damage and destruction notify the cargo manager without constant polling. Subscribing and unsubscribing as packages leave play taught me to manage callbacks alongside each object’s lifecycle.",
+        "ScriptableObjects and lists. Package_SO stores reusable health, damage, physics, and prefab settings. A list of serializable DeliveryAssignment entries connects that data to scene checkpoints, making deliveries configurable in the Inspector.",
+        "Prefab and scene references. A prefab asset cannot hold a reference to a checkpoint in a scene. Assigning destinations with SetDestination() after spawning taught me where runtime initialization belongs.",
+        "Encapsulation. Private serialized fields and read-only expression-bodied properties expose the information other systems need. Dedicated methods control changes to package state instead of making every field public.",
+        "Physics and movement math. InverseTransformDirection converts velocity into the vehicle’s local space to distinguish forward and sideways motion. Steering interpolation, collision calculations, and friction tuning showed me how small numerical changes affect game feel.",
+        "Rating calculations and UI. I combined active cargo health with saved delivered health, normalized it with Mathf.Clamp01, and used Mathf.CeilToInt to calculate zero to three stars. Keeping destroyed cargo in the original maximum prevents losing a package from improving the score.",
+        "System boundaries and debugging. Spawning, damage, delivery, mission tracking, and UI each need clear ownership. Null checks, component validation, and tracing event subscriptions helped me diagnose missing references and keep those systems connected."
+      ],
+      "media": [],
+      "links": [
+        {
+          "label": "Case Study",
+          "href": "project.html?project=last-delivery",
+          "icon": "layers",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
       "slug": "digital-defenders",
       "engine": "Unity",
       "title": "Digital Defenders",
