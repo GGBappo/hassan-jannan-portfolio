@@ -94,7 +94,8 @@ h1,h2,h3,.brand,.project-title,.timeline-role,.button,.route-caption strong { fo
   padding: clamp(1rem, 3vw, 2rem);
 }
 .outfit-closet-demo, .contribution-demo { margin: 0; }
-.outfit-closet-demo img, .contribution-demo video { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+.outfit-closet-demo img, .contribution-demo video, .contribution-demo img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+.contribution-demo .feature-play { margin-top: .75rem; }
 .outfit-closet-demo figcaption, .contribution-demo figcaption { margin-top: .75rem; }
 .outfit-closet-copy, .contribution-copy { display: grid; gap: .85rem; overflow-wrap: anywhere; }
 .outfit-closet-copy h3, .contribution-copy h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; }

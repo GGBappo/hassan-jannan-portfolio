@@ -73,7 +73,51 @@
     setText("project-gallery-title", "More clips to watch");
     byId("project-contributions-section").after(byId("project-gallery-section"));
   }
-  window.ProjectGallery.render(project.media || []);
+  const gallery = window.ProjectGallery.render(project.media || []);
+  if (project.contributionFeatures && !pending) renderContributionFeatures(gallery);
+
+  function renderContributionFeatures(gallery) {
+    const workGrid = document.querySelector('.case-study-work-grid');
+    workGrid.hidden = true;
+    byId('project-gallery-section').hidden = true;
+    const features = document.createElement('div');
+    project.contributionFeatures.forEach(function (feature, index) {
+      const media = project.media[feature.mediaIndex];
+      const article = document.createElement('article');
+      article.className = 'detail-panel contribution-feature';
+      const titleId = 'contribution-feature-' + index;
+      article.setAttribute('aria-labelledby', titleId);
+      function list(indexes, source) {
+        return indexes.map(function (i) { return '<li>' + escapeHtml(source[i]) + '</li>'; }).join('');
+      }
+      article.innerHTML = '<figure class="contribution-demo">' +
+        '<button class="media-enlarge" type="button" aria-label="Enlarge ' + escapeHtml(feature.title) + '" aria-haspopup="dialog" aria-controls="media-viewer">' +
+        '<img src="' + escapeHtml(media.poster) + '" alt="' + escapeHtml(media.alt) + '" width="800" height="450" loading="lazy">' +
+        '<span class="media-enlarge-label" aria-hidden="true">⤢ Enlarge</span></button>' +
+        '<figcaption>' + escapeHtml(media.caption) + '</figcaption>' +
+        '<button class="button secondary feature-play" type="button" aria-pressed="false">Play ' + escapeHtml(feature.title) + ' demo</button></figure>' +
+        '<div class="contribution-copy"><h3 id="' + titleId + '">' + escapeHtml(feature.title) + '</h3>' +
+        '<h4>What I added</h4><ul class="detail-list">' + list(feature.detailIndexes, project.details) + '</ul>' +
+        '<h4>What I learned</h4><ul class="detail-list">' + list(feature.learningIndexes, project.learnings) + '</ul></div>';
+      const image = article.querySelector('img');
+      const play = article.querySelector('.feature-play');
+      const enlarge = article.querySelector('.media-enlarge');
+      let playing = false;
+      function setPlaying(value) {
+        playing = value;
+        image.src = value ? media.src : media.poster;
+        play.setAttribute('aria-pressed', String(value));
+        play.textContent = (value ? 'Pause ' : 'Play ') + feature.title + ' demo';
+      }
+      play.addEventListener('click', function () { setPlaying(!playing); });
+      enlarge.addEventListener('click', function () { setPlaying(false); gallery.open(feature.mediaIndex, enlarge); });
+      window.addEventListener('portfolio-motion-change', function (event) { if (event.detail.reduced) setPlaying(false); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) setPlaying(false); });
+      new IntersectionObserver(function (entries) { if (!entries[0].isIntersecting && playing) setPlaying(false); }).observe(article);
+      features.append(article);
+    });
+    workGrid.before(features);
+  }
 
   function renderOutfitCloset() {
     const template = byId("outfit-closet-feature");

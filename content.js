@@ -565,6 +565,12 @@ window.PORTFOLIO_CONTENT = {
       "slug": "last-delivery",
       "engine": "Unity",
       "title": "Last Delivery",
+      "contributionFeatures": [
+        { "title": "Driving & Drifting", "mediaIndex": 0, "detailIndexes": [0], "learningIndexes": [4] },
+        { "title": "Package Physics & Crash Damage", "mediaIndex": 1, "detailIndexes": [1], "learningIndexes": [0, 3] },
+        { "title": "Live Three-Star Rating", "mediaIndex": 2, "detailIndexes": [4], "learningIndexes": [5] },
+        { "title": "Cargo, Checkpoints & Mission Completion", "mediaIndex": 3, "detailIndexes": [2, 3], "learningIndexes": [1, 2, 6] }
+      ],
       "category": "Physics-Based Delivery Game",
       "description": "A delivery game where careful driving protects fragile cargo. I connected package physics, damage, checkpoints, and a live three-star rating in Unity and C#.",
       "caseStudy": {

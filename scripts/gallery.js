@@ -159,15 +159,18 @@
       stage.append(node);
       node.src = isGif(item) && paused ? item.poster : (item.fullSrc || item.src);
     }
-    grid.addEventListener('click', function (event) {
-      const button = event.target.closest('.media-enlarge');
-      if (!button) return;
+    function openAt(index, button) {
       trigger = button;
       oldOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       dialog.showModal();
       syncPlayback();
-      show(Number(button.dataset.mediaIndex));
+      show(index);
+    }
+    grid.addEventListener('click', function (event) {
+      const button = event.target.closest('.media-enlarge');
+      if (!button) return;
+      openAt(Number(button.dataset.mediaIndex), button);
     });
     previous.addEventListener('click', function () { if (current > 0) show(current - 1); });
     next.addEventListener('click', function () { if (current < media.length - 1) show(current + 1); });
@@ -190,6 +193,7 @@
       if (video && document.hidden) video.pause();
     });
     syncScroll();
+    return { open: openAt };
   }
   window.ProjectGallery = {render:render};
 })();
