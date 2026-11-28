@@ -576,13 +576,13 @@ window.PORTFOLIO_CONTENT = {
       "caseStudy": {
         "role": "Game Director & Gameplay Programmer",
         "timeline": "1 month",
-        "team": "Collaborative game development project",
+        "team": "Sole developer",
         "tools": "Unity, C#, Rigidbody, WheelCollider, ScriptableObjects, C# Events",
         "challenge": "Make driving, cargo damage, and deliveries work as one gameplay loop. Each package needs its own physical properties and destination, while the rating must account for active, delivered, and destroyed cargo.",
         "approach": "I used ScriptableObjects for package settings, serializable delivery assignments for scene destinations, and C# events to connect damage and destruction to cargo tracking and the rating UI. Each class owns a specific part of the delivery loop."
       },
       "detailOverview": [
-        "Last Delivery was made in Unity for my game development final. The goal was to build a minimum viable product (MVP) of a game idea we wanted to develop. Our team created a physics-based delivery game where players transport packages to assigned checkpoints while protecting them from collision damage. A live three-star rating reflects the combined remaining health of all cargo, encouraging a balance between speed and careful driving.",
+        "I created Last Delivery in Unity for my game development final and handled all of the development. The goal was to build a minimum viable product (MVP) of a game idea I wanted to develop. I built a physics-based delivery game where players transport packages to assigned checkpoints while protecting them from collision damage. A live three-star rating reflects the combined remaining health of all cargo, encouraging a balance between speed and careful driving.",
         "My work focused on vehicle physics, package behavior, cargo management, checkpoints, and the rating system. Connecting these systems helped me move beyond individual scripts and think about how data and events flow through a complete gameplay loop."
       ],
       "image": "assets/clips/last-delivery-driving.jpg",
