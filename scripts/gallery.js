@@ -1,5 +1,6 @@
 (function () {
   function isVideo(item) { return item.type === 'video' || /\.mp4(?:[?#]|$)/i.test(item.src || ''); }
+  function isGif(item) { return Boolean(item.poster) && /\.gif(?:[?#]|$)/i.test(item.src || ''); }
   function stopMedia(container) {
     container.querySelectorAll('video').forEach(function (video) {
       video.pause();
@@ -43,9 +44,14 @@
         preview.setAttribute('aria-hidden', 'true');
         previews[index] = preview;
       } else {
-        preview.src = item.src;
+        preview.src = isGif(item) ? item.poster : item.src;
         preview.alt = item.alt || 'Project image';
         preview.loading = 'lazy';
+        if (isGif(item)) {
+          preview.dataset.src = item.src;
+          preview.dataset.poster = item.poster;
+          previews[index] = preview;
+        }
       }
       button.append(preview);
       const label = document.createElement('span');
@@ -72,6 +78,11 @@
     });
     function syncPlayback() {
       previews.forEach(function (video, index) {
+        if (video.tagName === 'IMG') {
+          const src = index === active && inView && !paused && !dialog.open && !document.hidden ? video.dataset.src : video.dataset.poster;
+          if (video.getAttribute('src') !== src) video.src = src;
+          return;
+        }
         if (index === active && inView && !paused && !dialog.open && !document.hidden) {
           if (!video.getAttribute('src')) video.src = video.dataset.src;
           video.play().catch(function () { /* The poster remains visible if autoplay is unavailable. */ });
@@ -105,9 +116,13 @@
       }
     });
     function syncPause() { pause.textContent = paused ? 'Play previews' : 'Pause previews'; }
-    pause.hidden = !media.some(isVideo);
+    pause.hidden = !media.some(function (item) { return isVideo(item) || isGif(item); });
     syncPause();
-    window.addEventListener("portfolio-motion-change", function (event) { paused = event.detail.reduced; syncPause(); syncPlayback(); });
+    window.addEventListener("portfolio-motion-change", function (event) {
+      paused = event.detail.reduced; syncPause(); syncPlayback();
+      const image = stage.querySelector('img');
+      if (image && isGif(media[current])) image.src = paused ? media[current].poster : media[current].src;
+    });
     pause.addEventListener('click', function () { paused = !paused; syncPause(); syncPlayback(); });
     new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; syncPlayback(); }, {threshold:.2}).observe(grid);
     window.addEventListener('resize', syncScroll);
@@ -142,7 +157,7 @@
         node.addEventListener('load', ready, {once:true});
       }
       stage.append(node);
-      node.src = item.fullSrc || item.src;
+      node.src = isGif(item) && paused ? item.poster : (item.fullSrc || item.src);
     }
     grid.addEventListener('click', function (event) {
       const button = event.target.closest('.media-enlarge');

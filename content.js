@@ -568,17 +568,18 @@ window.PORTFOLIO_CONTENT = {
       "category": "Physics-Based Delivery Game",
       "description": "A delivery game where careful driving protects fragile cargo. I connected package physics, damage, checkpoints, and a live three-star rating in Unity and C#.",
       "caseStudy": {
-        "role": "Gameplay Programmer",
+        "role": "Game Director & Gameplay Programmer",
+        "timeline": "1 month",
         "team": "Collaborative game development project",
         "tools": "Unity, C#, Rigidbody, WheelCollider, ScriptableObjects, C# Events",
         "challenge": "Make driving, cargo damage, and deliveries work as one gameplay loop. Each package needs its own physical properties and destination, while the rating must account for active, delivered, and destroyed cargo.",
         "approach": "I used ScriptableObjects for package settings, serializable delivery assignments for scene destinations, and C# events to connect damage and destruction to cargo tracking and the rating UI. Each class owns a specific part of the delivery loop."
       },
       "detailOverview": [
-        "Last Delivery is a physics-based delivery game made in Unity as a collaborative project. Players transport packages to their assigned checkpoints while protecting them from collision damage. A live three-star rating reflects the combined remaining health of all cargo, encouraging a balance between speed and careful driving.",
+        "Last Delivery was made in Unity for my game development final. The goal was to build a minimum viable product (MVP) of a game idea we wanted to develop. Our team created a physics-based delivery game where players transport packages to assigned checkpoints while protecting them from collision damage. A live three-star rating reflects the combined remaining health of all cargo, encouraging a balance between speed and careful driving.",
         "My work focused on vehicle physics, package behavior, cargo management, checkpoints, and the rating system. Connecting these systems helped me move beyond individual scripts and think about how data and events flow through a complete gameplay loop."
       ],
-      "image": "assets/last-delivery-title.svg",
+      "image": "assets/clips/last-delivery-driving.jpg",
       "tags": ["Physics Gameplay", "C# Events", "ScriptableObjects", "Systems Design"],
       "details": [
         "Vehicle physics. Worked on a Rigidbody and WheelCollider controller with acceleration, reversing, smooth steering, braking, handbrake friction changes, and synchronized wheel meshes. Explored speed-based audio, drift particles, skid trails, and speedometer feedback.",
@@ -596,7 +597,32 @@ window.PORTFOLIO_CONTENT = {
         "Rating calculations and UI. I combined active cargo health with saved delivered health, normalized it with Mathf.Clamp01, and used Mathf.CeilToInt to calculate zero to three stars. Keeping destroyed cargo in the original maximum prevents losing a package from improving the score.",
         "System boundaries and debugging. Spawning, damage, delivery, mission tracking, and UI each need clear ownership. Null checks, component validation, and tracing event subscriptions helped me diagnose missing references and keep those systems connected."
       ],
-      "media": [],
+      "media": [
+        {
+          "src": "assets/clips/last-delivery-driving.gif",
+          "poster": "assets/clips/last-delivery-driving.jpg",
+          "alt": "Last Delivery vehicle driving and drifting with packages in the truck",
+          "caption": "Vehicle physics — driving, steering, and drifting with cargo on board."
+        },
+        {
+          "src": "assets/clips/last-delivery-crashing.gif",
+          "poster": "assets/clips/last-delivery-crashing.jpg",
+          "alt": "Last Delivery crash and package damage demonstration",
+          "caption": "Package damage — collisions put the truck’s cargo at risk."
+        },
+        {
+          "src": "assets/clips/last-delivery-rating.gif",
+          "poster": "assets/clips/last-delivery-rating.jpg",
+          "alt": "Last Delivery star rating changing as cargo takes damage",
+          "caption": "Live rating — the stars update as the combined health of the cargo changes."
+        },
+        {
+          "src": "assets/clips/last-delivery-checkpoint.gif",
+          "poster": "assets/clips/last-delivery-checkpoint.jpg",
+          "alt": "Last Delivery checkpoint delivery followed by the ending screen",
+          "caption": "Delivery and completion — reaching a checkpoint and showing the mission’s ending screen."
+        }
+      ],
       "links": [
         {
           "label": "Case Study",
