@@ -642,14 +642,33 @@ window.PORTFOLIO_CONTENT = {
       "slug": "digital-defenders",
       "engine": "Unity",
       "title": "Digital Defenders",
-      "category": "Game Project",
-      "caseStudyPending": true,
-      "description": "An educational cybersecurity game developed during my Digital Defenders internship.",
+      "category": "Educational Cybersecurity Game",
+      "description": "My first game development experience: a Unity internship project teaching children about cybersecurity risks. I learned C#, built dialogue with ScriptableObjects, and used lists for enemy object pooling.",
+      "caseStudy": {
+        "role": "Game Development Head & Project Lead",
+        "timeline": "April–August 2025",
+        "team": "Digital Defenders internship",
+        "tools": "Unity, C#, ScriptableObjects, Lists, Object Pooling",
+        "challenge": "Learn Unity and C# while helping create a game that introduces children to cybersecurity risks. This was my first game development experience, so I needed to build a foundation in the engine alongside the project itself.",
+        "approach": "I started with Unity’s basic workflows and the Inspector, drawing on my experience with C and C++ to learn C#. As I became more comfortable, I worked with ScriptableObjects for dialogue and lists of enemies for object pooling."
+      },
       "detailOverview": [
-        "Explore the development footage below. A detailed case study with my contributions and takeaways is coming soon."
+        "Digital Defenders was my first experience with game development. I worked on this educational game during an internship with Digital Defenders, a cybersecurity nonprofit focused on teaching children about online risks and safe cybersecurity habits.",
+        "The project introduced me to Unity, the Inspector, and writing C# using my existing knowledge of C and C++. Most of my work centered on learning the fundamentals. Using ScriptableObjects for dialogue and lists for enemy object pooling were the most advanced systems I explored during the internship."
       ],
       "image": "assets/clips/DigitalDefenders1.jpg",
-      "tags": [],
+      "tags": ["Unity Fundamentals", "C#", "Dialogue Systems", "Object Pooling"],
+      "details": [
+        "Unity and C# basics. Worked with the editor and Inspector while learning how to implement gameplay behavior in C#.",
+        "Dialogue data. Used ScriptableObjects to organize dialogue in Unity assets.",
+        "Enemy object pooling. Used lists to hold enemies as part of an object pool, gaining experience with managing reusable game objects."
+      ],
+      "learnings": [
+        "Learning the engine. This internship gave me my foundation in Unity: navigating the editor, working with the Inspector, and understanding how scripts fit into a game project.",
+        "Moving from C and C++ to C#. I built on familiar programming concepts while learning C# syntax and how to apply it in Unity.",
+        "ScriptableObjects. Working on dialogue introduced me to storing content in reusable assets rather than keeping it all inside gameplay scripts.",
+        "Lists and object pooling. Keeping enemies in a list helped me understand how collections support gameplay systems and how objects can be reused instead of repeatedly created and destroyed."
+      ],
       "media": [
         {
           "src": "assets/clips/DigitalDefenders1.mp4",
@@ -689,7 +708,7 @@ window.PORTFOLIO_CONTENT = {
       ],
       "links": [
         {
-          "label": "View Gallery",
+          "label": "Case Study",
           "href": "project.html?project=digital-defenders",
           "icon": "layers",
           "style": "secondary"
