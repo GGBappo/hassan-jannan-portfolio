@@ -562,9 +562,9 @@ window.PORTFOLIO_CONTENT = {
       ]
     },
     {
-      "slug": "last-delivery",
+      "slug": "cargo-rush",
       "engine": "Unity",
-      "title": "Last Delivery",
+      "title": "Cargo Rush",
       "contributionFeatures": [
         { "title": "Driving & Drifting", "mediaIndex": 0, "detailIndexes": [0], "learningIndexes": [4] },
         { "title": "Package Physics & Crash Damage", "mediaIndex": 1, "detailIndexes": [1], "learningIndexes": [0, 3] },
@@ -582,10 +582,10 @@ window.PORTFOLIO_CONTENT = {
         "approach": "I used ScriptableObjects for package settings, serializable delivery assignments for scene destinations, and C# events to connect damage and destruction to cargo tracking and the rating UI. Each class owns a specific part of the delivery loop."
       },
       "detailOverview": [
-        "I created Last Delivery in Unity for my game development final and handled all of the development. The goal was to build a minimum viable product (MVP) of a game idea I wanted to develop. I built a physics-based delivery game where players transport packages to assigned checkpoints while protecting them from collision damage. A live three-star rating reflects the combined remaining health of all cargo, encouraging a balance between speed and careful driving.",
+        "I created Cargo Rush in Unity for my game development final and handled all of the development. The goal was to build a minimum viable product (MVP) of a game idea I wanted to develop. I built a physics-based delivery game where players transport packages to assigned checkpoints while protecting them from collision damage. A live three-star rating reflects the combined remaining health of all cargo, encouraging a balance between speed and careful driving.",
         "My work focused on vehicle physics, package behavior, cargo management, checkpoints, and the rating system. Connecting these systems helped me move beyond individual scripts and think about how data and events flow through a complete gameplay loop."
       ],
-      "image": "assets/clips/last-delivery-driving.jpg",
+      "image": "assets/cargo-rush-title.svg",
       "tags": ["Physics Gameplay", "C# Events", "ScriptableObjects", "Systems Design"],
       "details": [
         "Vehicle physics. Worked on a Rigidbody and WheelCollider controller with acceleration, reversing, smooth steering, braking, handbrake friction changes, and synchronized wheel meshes. Explored speed-based audio, drift particles, skid trails, and speedometer feedback.",
@@ -607,32 +607,32 @@ window.PORTFOLIO_CONTENT = {
         {
           "src": "assets/clips/last-delivery-driving.gif",
           "poster": "assets/clips/last-delivery-driving.jpg",
-          "alt": "Last Delivery vehicle driving and drifting with packages in the truck",
+          "alt": "Cargo Rush vehicle driving and drifting with packages in the truck",
           "caption": "Vehicle physics — driving, steering, and drifting with cargo on board."
         },
         {
           "src": "assets/clips/last-delivery-crashing.gif",
           "poster": "assets/clips/last-delivery-crashing.jpg",
-          "alt": "Last Delivery crash and package damage demonstration",
+          "alt": "Cargo Rush crash and package damage demonstration",
           "caption": "Package damage — collisions put the truck’s cargo at risk."
         },
         {
           "src": "assets/clips/last-delivery-rating.gif",
           "poster": "assets/clips/last-delivery-rating.jpg",
-          "alt": "Last Delivery star rating changing as cargo takes damage",
+          "alt": "Cargo Rush star rating changing as cargo takes damage",
           "caption": "Live rating — the stars update as the combined health of the cargo changes."
         },
         {
           "src": "assets/clips/last-delivery-checkpoint.gif",
           "poster": "assets/clips/last-delivery-checkpoint.jpg",
-          "alt": "Last Delivery checkpoint delivery followed by the ending screen",
+          "alt": "Cargo Rush checkpoint delivery followed by the ending screen",
           "caption": "Delivery and completion — reaching a checkpoint and showing the mission’s ending screen."
         }
       ],
       "links": [
         {
           "label": "Case Study",
-          "href": "project.html?project=last-delivery",
+          "href": "project.html?project=cargo-rush",
           "icon": "layers",
           "style": "secondary"
         }

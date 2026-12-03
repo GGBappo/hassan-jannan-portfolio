@@ -8,7 +8,8 @@
   const root = document.documentElement;
   const params = new URLSearchParams(window.location.search);
   const requestedSlug = params.get("project");
-  const slug = requestedSlug === "improvised" ? "rcbdr" : requestedSlug;
+  const legacySlugs = { improvised: "rcbdr", "last-delivery": "cargo-rush" };
+  const slug = legacySlugs[requestedSlug] || requestedSlug;
   const projects = Array.isArray(content.projects) ? content.projects : [];
   const project = projects.find(function (item) {
     return item.slug === slug;
